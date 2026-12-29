@@ -1,0 +1,1323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scribbly Notes | Premium Edition</title>
+
+<style>
+:root {
+  --mint:#dbe8d8;
+  --teal:#01949a;
+  --deep:#173f42;
+  --bg:#f4f8f3;
+  --surface:#ffffff;
+  --text:#203638;
+  --muted:#718381;
+  --border:#dce8e2;
+  --shadow:0 8px 28px #173f4210;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .4s,color .4s;
+}
+
+body.dark {
+  --bg:#142525;
+  --surface:#203636;
+  --text:#edf7f2;
+  --muted:#b2c7c1;
+  --border:#38504d;
+  --mint:#294440;
+  --shadow:0 8px 28px #0003;
+}
+
+button,input,textarea,select {font:inherit}
+button {cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:3px solid #01949a66;
+  outline-offset:2px;
+}
+
+/* HEADER */
+
+header {
+  background:linear-gradient(120deg,#173f42,#01949a);
+  color:white;
+  padding:24px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+}
+
+header:after {
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  border:1px solid #ffffff22;
+  border-radius:50%;
+  right:15%;top:-220px;
+  box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06;
+  pointer-events:none;
+}
+
+.brand {position:relative;z-index:1}
+.brand h1 {font-size:28px;letter-spacing:.3px}
+.brand p {color:#d8f0e9;margin-top:7px;font-size:14px}
+
+.header-actions {display:flex;gap:10px;flex-wrap:wrap;z-index:1}
+
+.header-actions button {
+  background:#ffffff;
+  color:#173f42;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:bold;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.header-actions button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 7px 18px #001b1b30;
+}
+
+/* MAIN */
+
+main {max-width:1200px;margin:30px auto;padding:0 20px 50px}
+
+.intro {
+  margin-bottom:24px;
+  animation:slideUp .65s ease both;
+}
+
+.intro h2 {font-size:23px;margin-bottom:7px}
+.intro p {color:var(--muted);font-size:14px}
+
+/* DASHBOARD */
+
+.dashboard {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:27px;
+}
+
+.stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:17px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  animation:slideUp .6s ease both;
+}
+
+.stat:nth-child(2){animation-delay:.08s}
+.stat:nth-child(3){animation-delay:.16s}
+.stat:nth-child(4){animation-delay:.24s}
+
+.stat:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 32px #01949a20;
+}
+
+.stat span {color:var(--muted);font-size:13px}
+.stat h2 {margin-top:10px;font-size:29px;color:var(--teal)}
+.stat-icon {position:absolute;right:17px;top:15px;font-size:23px;opacity:.7}
+
+/* TOOLBAR */
+
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+input,textarea,select {
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  outline:none;
+  transition:border .2s,box-shadow .2s;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px #01949a18;
+}
+
+#search {flex:1;min-width:190px}
+
+.primary {
+  background:var(--teal);
+  color:white;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+  transition:transform .22s,box-shadow .22s,background .22s;
+}
+
+.primary:hover {
+  background:#007d82;
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px #01949a35;
+}
+
+.secondary {
+  background:var(--mint);
+  color:var(--deep);
+  padding:11px 14px;
+  border-radius:10px;
+  font-weight:bold;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.secondary:hover {transform:translateY(-2px);box-shadow:0 6px 15px #01949a18}
+body.dark .secondary {color:#e8f5ef}
+
+/* FILTERS AND SORT */
+
+.filter-sort-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.filters {display:flex;gap:8px;flex-wrap:wrap}
+
+.filter {
+  padding:9px 14px;
+  border-radius:22px;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  transition:all .22s;
+}
+
+.filter:hover {border-color:var(--teal);transform:translateY(-2px)}
+
+.filter.active {
+  background:var(--teal);
+  color:white;
+  border-color:var(--teal);
+  box-shadow:0 4px 12px #01949a25;
+}
+
+.sort-area {display:flex;align-items:center;gap:8px}
+.sort-area label {font-size:13px;color:var(--muted)}
+#sortBy {min-width:155px;padding:10px}
+
+/* NOTES */
+
+.section-heading {
+  margin:26px 0 15px;
+  font-size:19px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.notes {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+  gap:19px;
+}
+
+.note {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-top:4px solid var(--teal);
+  border-radius:16px;
+  padding:18px;
+  min-height:215px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:var(--shadow);
+  overflow-wrap:anywhere;
+  position:relative;
+  transform:translateY(0) scale(1);
+  animation:cardEnter .55s cubic-bezier(.2,.8,.2,1) both;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),
+             box-shadow .32s,border-color .32s;
+}
+
+.note:hover {
+  transform:translateY(-9px) scale(1.025) rotate(-.4deg);
+  box-shadow:0 20px 38px #01949a20,0 5px 12px #173f4210;
+  border-color:#01949a;
+  z-index:2;
+}
+
+.note:before {
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:4px;
+  background:linear-gradient(90deg,#01949a,#77c6b5,#01949a);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s;
+}
+
+.note:hover:before {transform:scaleX(1)}
+
+.note-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.note h3 {font-size:18px;line-height:1.35}
+.note p {white-space:pre-wrap;line-height:1.55;flex:1;font-size:14px}
+.note small {color:var(--muted);font-size:11px}
+
+.tag {
+  display:inline-block;
+  font-size:11px;
+  padding:5px 10px;
+  border-radius:20px;
+  background:var(--mint);
+  color:var(--deep);
+}
+
+body.dark .tag {color:#eaf8f0}
+
+.note-actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  padding-top:11px;
+}
+
+.note-actions button {
+  padding:8px 10px;
+  border-radius:8px;
+  background:var(--mint);
+  color:var(--deep);
+  font-size:12px;
+  transition:all .2s;
+}
+
+.note-actions button:hover {
+  background:var(--teal);
+  color:white;
+  transform:translateY(-2px);
+}
+
+body.dark .note-actions button {color:#eaf8f0}
+body.dark .note-actions button:hover {color:white}
+
+.reminder-text {font-size:12px;color:var(--teal)}
+
+/* EMPTY STATE */
+
+.empty {
+  grid-column:1/-1;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:35px 15px;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px dashed var(--border);
+  border-radius:18px;
+  animation:fadeIn .5s ease both;
+  text-align:center;
+}
+
+.empty-art {
+  width:145px;
+  height:125px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  animation:float 3s ease-in-out infinite;
+}
+
+.empty-art .book {font-size:75px;filter:drop-shadow(0 10px 8px #01949a22)}
+.sparkle {position:absolute;color:var(--teal);animation:twinkle 1.8s ease-in-out infinite}
+.sparkle.one {top:10px;left:13px;font-size:20px}
+.sparkle.two {right:10px;top:25px;font-size:15px;animation-delay:.5s}
+.sparkle.three {bottom:15px;right:18px;font-size:19px;animation-delay:.9s}
+
+.empty h2 {color:var(--text);font-size:20px}
+.empty p {font-size:14px;max-width:320px;line-height:1.5}
+
+/* DIALOGS */
+
+dialog {
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+  width:min(480px,94%);
+  margin:auto;
+  background:var(--surface);
+  color:var(--text);
+  box-shadow:0 20px 65px #0003;
+  max-height:90vh;
+  overflow:auto;
+  opacity:0;
+  transform:translateY(20px) scale(.94);
+  transition:opacity .25s,transform .25s,overlay .25s allow-discrete,display .25s allow-discrete;
+}
+
+dialog[open] {opacity:1;transform:translateY(0) scale(1)}
+
+@starting-style {
+  dialog[open] {opacity:0;transform:translateY(20px) scale(.94)}
+}
+
+dialog::backdrop {background:#102e2dbb;backdrop-filter:blur(4px)}
+dialog h2 {margin-bottom:17px}
+
+dialog input,dialog textarea,dialog select {
+  display:block;width:100%;margin-bottom:12px;
+}
+
+dialog textarea {min-height:130px;resize:vertical}
+
+.form-label {
+  display:block;
+  margin:10px 0 6px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.check-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 0;
+  font-size:14px;
+}
+
+.check-row input {width:auto;margin:0}
+
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.cancel {
+  background:var(--mint);
+  color:var(--deep);
+  padding:11px 15px;
+  border-radius:9px;
+}
+
+.privacy-note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:12px 0;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  background:var(--deep);
+  color:white;
+  padding:14px 19px;
+  border-radius:12px;
+  z-index:20;
+  box-shadow:0 10px 28px #0003;
+  display:none;
+  max-width:90%;
+  animation:toastIn .35s ease both;
+}
+
+.toast.show {display:block}
+
+/* SHORTCUT HELP */
+
+.shortcut-list {display:grid;gap:12px;margin-top:18px}
+.shortcut-row {display:flex;justify-content:space-between;gap:12px;font-size:14px}
+kbd {
+  background:var(--mint);
+  color:var(--deep);
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideUp {
+  from {opacity:0;transform:translateY(22px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+@keyframes cardEnter {
+  from {opacity:0;transform:translateY(22px) scale(.97)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+@keyframes twinkle {
+  0%,100% {opacity:.35;transform:scale(.8) rotate(-10deg)}
+  50% {opacity:1;transform:scale(1.2) rotate(12deg)}
+}
+
+@keyframes toastIn {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* PRINT */
+
+@media print {
+  header,.dashboard,.toolbar,.filter-sort-row,.section-heading,
+  .note-actions,.toast,.no-print,.intro {display:none!important}
+  body {background:white!important;color:black!important}
+  main {margin:0;padding:0;max-width:none}
+  .notes {display:block}
+  .note {
+    display:block;
+    box-shadow:none;
+    border:1px solid #ccc;
+    margin:12px 0;
+    page-break-inside:avoid;
+    background:white!important;
+    color:black!important;
+    transform:none!important;
+    animation:none!important;
+  }
+  .note p {margin:12px 0}
+  .tag {color:black;background:#eee}
+  .reminder-text,.note small {color:#333}
+}
+
+@media(max-width:750px) {
+  .dashboard {grid-template-columns:repeat(2,1fr)}
+  header {padding:20px}
+}
+
+@media(max-width:480px) {
+  .brand h1 {font-size:23px}
+  main {padding:0 13px 35px}
+  .notes {grid-template-columns:1fr}
+  .sort-area {width:100%;justify-content:space-between}
+  #sortBy {flex:1}
+  .toast {left:15px;right:15px;bottom:15px;text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>✦ Scribble Stash</h1>
+    <p>Your thoughts. Your space. Your organization.</p>
+  </div>
+  <div class="header-actions">
+    <button onclick="toggleTheme()">☾ Day / Night</button>
+    <button onclick="openPinSettings()">🔒 Privacy PIN</button>
+    <button onclick="showShortcuts()">⌨ Shortcuts</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h2>Good to see you! ✨</h2>
+    <p>Capture your thoughts, organize your ideas and make every note count.</p>
+  </section>
+
+  <section class="dashboard">
+    <div class="stat">
+      <span>Total Notes</span><div class="stat-icon">📝</div>
+      <h2 id="totalCount">0</h2>
+    </div>
+    <div class="stat">
+      <span>Favourites</span><div class="stat-icon">⭐</div>
+      <h2 id="favCount">0</h2>
+    </div>
+    <div class="stat">
+      <span>Pinned</span><div class="stat-icon">📌</div>
+      <h2 id="pinnedCount">0</h2>
+    </div>
+    <div class="stat">
+      <span>Categories</span><div class="stat-icon">📁</div>
+      <h2 id="categoryCount">0</h2>
+    </div>
+  </section>
+
+  <div class="toolbar no-print">
+    <input id="search" placeholder="🔍 Search your notes...">
+    <button class="primary" onclick="openEditor()">＋ New Note</button>
+    <button class="secondary" onclick="exportPDF()">📄 Export PDF</button>
+    <button class="secondary" onclick="undoDelete()">↩ Undo Delete</button>
+  </div>
+
+  <div class="filter-sort-row no-print">
+    <div class="filters">
+      <button class="filter active" data-filter="all" onclick="setFilter('all',this)">All Notes</button>
+      <button class="filter" data-filter="favourite" onclick="setFilter('favourite',this)">⭐ Favourites</button>
+      <button class="filter" data-filter="pinned" onclick="setFilter('pinned',this)">📌 Pinned</button>
+      <button class="filter" data-filter="private" onclick="setFilter('private',this)">🔒 Private</button>
+      <button class="filter" data-filter="Personal" onclick="setFilter('Personal',this)">Personal</button>
+      <button class="filter" data-filter="Study" onclick="setFilter('Study',this)">Study</button>
+      <button class="filter" data-filter="Work" onclick="setFilter('Work',this)">Work</button>
+      <button class="filter" data-filter="Ideas" onclick="setFilter('Ideas',this)">Ideas</button>
+      <button class="filter" data-filter="trash" onclick="setFilter('trash',this)">🗑 Trash</button>
+    </div>
+
+    <div class="sort-area">
+      <label for="sortBy">Sort by</label>
+      <select id="sortBy">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="az">Title A–Z</option>
+        <option value="za">Title Z–A</option>
+        <option value="category">Category</option>
+        <option value="favourite">Favourites first</option>
+        <option value="reminder">Upcoming reminder</option>
+      </select>
+    </div>
+  </div>
+
+  <h2 class="section-heading" id="listHeading">Your Notes</h2>
+  <section id="notes" class="notes"></section>
+
+  <section id="privateArea" style="display:none">
+    <h2 class="section-heading">🔒 Private Notes</h2>
+    <p class="privacy-note">Your private notes are hidden from the normal notes list.</p>
+    <button class="primary" onclick="unlockPrivate()">Unlock Private Notes</button>
+  </section>
+
+</main>
+
+<!-- CREATE / EDIT NOTE -->
+
+<dialog id="editor">
+  <h2 id="editorHeading">Create a Note ✨</h2>
+
+  <label class="form-label" for="noteTitle">Note title</label>
+  <input id="noteTitle" maxlength="100" placeholder="Give your note a title...">
+
+  <label class="form-label" for="noteContent">Your note</label>
+  <textarea id="noteContent" placeholder="Write your thoughts here..."></textarea>
+
+  <label class="form-label" for="noteCategory">Category</label>
+  <select id="noteCategory">
+    <option>Personal</option>
+    <option>Study</option>
+    <option>Work</option>
+    <option>Ideas</option>
+  </select>
+
+  <label class="form-label" for="noteColor">Note colour</label>
+  <select id="noteColor">
+    <option value="#dbe8d8">Mint Green</option>
+    <option value="#d8eeee">Soft Teal</option>
+    <option value="#e5f0e7">Pale Green</option>
+    <option value="#e0ecee">Sea Mist</option>
+    <option value="#f1eee0">Warm Sand</option>
+  </select>
+
+  <label class="check-row"><input type="checkbox" id="noteFavourite"> ⭐ Add to favourites</label>
+  <label class="check-row"><input type="checkbox" id="notePinned"> 📌 Pin this note</label>
+  <label class="check-row"><input type="checkbox" id="notePrivate"> 🔒 Make this a private note</label>
+
+  <label class="form-label" for="noteReminder">Reminder date and time (optional)</label>
+  <input type="datetime-local" id="noteReminder">
+
+  <div class="modal-actions">
+    <button class="cancel" onclick="editor.close()">Cancel</button>
+    <button class="primary" onclick="saveNote()">Save Note</button>
+  </div>
+</dialog>
+
+<!-- SET PIN -->
+
+<dialog id="pinDialog">
+  <h2 id="pinHeading">Set Privacy PIN</h2>
+  <p class="privacy-note">Create a 4 to 8 digit PIN for your private notes.</p>
+  <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN">
+  <input id="pinConfirm" type="password" inputmode="numeric" maxlength="8" placeholder="Confirm PIN">
+  <div class="modal-actions">
+    <button class="cancel" onclick="pinDialog.close()">Cancel</button>
+    <button class="primary" onclick="savePIN()">Save PIN</button>
+  </div>
+</dialog>
+
+<!-- UNLOCK -->
+
+<dialog id="unlockDialog">
+  <h2>🔒 Unlock Private Notes</h2>
+  <p class="privacy-note">Enter your privacy PIN to access your notes.</p>
+  <input id="unlockInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter your PIN">
+  <div class="modal-actions">
+    <button class="cancel" onclick="unlockDialog.close()">Cancel</button>
+    <button class="primary" onclick="checkPIN()">Unlock</button>
+  </div>
+</dialog>
+
+<!-- SHORTCUTS -->
+
+<dialog id="shortcutDialog">
+  <h2>⌨ Keyboard Shortcuts</h2>
+  <p class="privacy-note">Use these shortcuts to work faster.</p>
+  <div class="shortcut-list">
+    <div class="shortcut-row"><span>New note</span><kbd>Ctrl + N</kbd></div>
+    <div class="shortcut-row"><span>Focus search</span><kbd>Ctrl + K</kbd></div>
+    <div class="shortcut-row"><span>Save note</span><kbd>Ctrl + S</kbd></div>
+    <div class="shortcut-row"><span>Export PDF</span><kbd>Ctrl + P</kbd></div>
+    <div class="shortcut-row"><span>Show shortcuts</span><kbd>Ctrl + /</kbd></div>
+    <div class="shortcut-row"><span>Close popup</span><kbd>Esc</kbd></div>
+  </div>
+  <div class="modal-actions">
+    <button class="primary" onclick="shortcutDialog.close()">Got it!</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let notes = readStorage("scribblyNotes",[]);
+let trash = readStorage("scribblyTrash",[]);
+let savedPIN = localStorage.getItem("scribblyPIN") || "";
+let currentFilter = "all";
+let editingId = null;
+let privateUnlocked = false;
+let reminderTimer = null;
+let toastTimer = null;
+
+function readStorage(key,fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch(error) {
+    return fallback;
+  }
+}
+
+function store() {
+  localStorage.setItem("scribblyNotes",JSON.stringify(notes));
+  localStorage.setItem("scribblyTrash",JSON.stringify(trash));
+  updateDashboard();
+}
+
+function notify(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"),2800);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("scribblyDark",document.body.classList.contains("dark"));
+}
+
+if(localStorage.getItem("scribblyDark")==="true") {
+  document.body.classList.add("dark");
+}
+
+/* DASHBOARD */
+
+function animateNumber(element,target) {
+  const start = Number(element.textContent) || 0;
+  if(start === target) return;
+
+  const duration = 450;
+  const startTime = performance.now();
+
+  function frame(now) {
+    const progress = Math.min((now-startTime)/duration,1);
+    const eased = 1-Math.pow(1-progress,3);
+    element.textContent = Math.round(start+(target-start)*eased);
+    if(progress<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function updateDashboard() {
+  animateNumber($("totalCount"),notes.length);
+  animateNumber($("favCount"),notes.filter(n=>n.favourite).length);
+  animateNumber($("pinnedCount"),notes.filter(n=>n.pinned).length);
+  animateNumber($("categoryCount"),new Set(notes.map(n=>n.category)).size);
+}
+
+/* FILTERS */
+
+function setFilter(filter,button) {
+  currentFilter=filter;
+
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+
+  $("privateArea").style.display=filter==="private"?"block":"none";
+
+  if(filter==="private" && !privateUnlocked && savedPIN) {
+    unlockPrivate();
+  } else {
+    renderNotes();
+  }
+}
+
+/* NOTE EDITOR */
+
+function openEditor(id=null) {
+  editingId=id;
+  const note=notes.find(n=>n.id===id);
+
+  $("editorHeading").textContent=note?"Edit Note":"Create a Note ✨";
+  $("noteTitle").value=note?.title||"";
+  $("noteContent").value=note?.content||"";
+  $("noteCategory").value=note?.category||"Personal";
+  $("noteColor").value=note?.color||"#dbe8d8";
+  $("noteFavourite").checked=note?.favourite||false;
+  $("notePinned").checked=note?.pinned||false;
+  $("notePrivate").checked=note?.private||false;
+  $("noteReminder").value=note?.reminder||"";
+
+  $("editor").showModal();
+  setTimeout(()=>$("noteTitle").focus(),100);
+}
+
+async function requestNotifications() {
+  if(!("Notification" in window)) {
+    notify("Notifications are not supported by this browser.");
+    return false;
+  }
+  if(Notification.permission==="default") {
+    try { await Notification.requestPermission(); }
+    catch(error) {}
+  }
+  return Notification.permission==="granted";
+}
+
+async function saveNote() {
+  const title=$("noteTitle").value.trim();
+  const content=$("noteContent").value.trim();
+  const category=$("noteCategory").value;
+  const color=$("noteColor").value;
+  const reminder=$("noteReminder").value;
+  const isPrivate=$("notePrivate").checked;
+
+  if(!title||!content) {
+    alert("Please enter both a title and note content.");
+    return;
+  }
+
+  if(isPrivate&&!savedPIN) {
+    alert("Please set your Privacy PIN before creating private notes.");
+    return;
+  }
+
+  if(reminder&&new Date(reminder).getTime()<=Date.now()) {
+    alert("Please select a future reminder time.");
+    return;
+  }
+
+  if(reminder) await requestNotifications();
+
+  const data={
+    title,content,category,color,reminder,
+    favourite:$("noteFavourite").checked,
+    pinned:$("notePinned").checked,
+    private:isPrivate,
+    updated:new Date().toISOString(),
+    reminderNotified:false
+  };
+
+  if(editingId) {
+    const old=notes.find(n=>n.id===editingId);
+    if(old) {
+      if(old.reminder===reminder) data.reminderNotified=old.reminderNotified;
+      Object.assign(old,data);
+    }
+  } else {
+    notes.unshift({id:Date.now(),...data});
+  }
+
+  store();
+  $("editor").close();
+  renderNotes();
+  notify("✨ Your note has been saved!");
+  checkReminders();
+}
+
+function safeText(value) {
+  return String(value??"");
+}
+
+/* SORT */
+
+function sortNotes(list) {
+  const sort=$("sortBy").value;
+  const result=[...list];
+
+  if(sort==="newest") result.sort((a,b)=>new Date(b.updated)-new Date(a.updated));
+  if(sort==="oldest") result.sort((a,b)=>new Date(a.updated)-new Date(b.updated));
+  if(sort==="az") result.sort((a,b)=>a.title.localeCompare(b.title));
+  if(sort==="za") result.sort((a,b)=>b.title.localeCompare(a.title));
+  if(sort==="category") result.sort((a,b)=>a.category.localeCompare(b.category));
+  if(sort==="favourite") result.sort((a,b)=>Number(b.favourite)-Number(a.favourite));
+  if(sort==="reminder") {
+    result.sort((a,b)=>{
+      if(!a.reminder&&!b.reminder) return 0;
+      if(!a.reminder) return 1;
+      if(!b.reminder) return -1;
+      return new Date(a.reminder)-new Date(b.reminder);
+    });
+  }
+  return result;
+}
+
+/* NOTE DISPLAY */
+
+function makeEmptyState(message,description) {
+  const empty=document.createElement("div");
+  empty.className="empty";
+
+  const art=document.createElement("div");
+  art.className="empty-art";
+
+  const book=document.createElement("span");
+  book.className="book";
+  book.textContent="📔";
+
+  const s1=document.createElement("span");
+  s1.className="sparkle one";
+  s1.textContent="✦";
+
+  const s2=document.createElement("span");
+  s2.className="sparkle two";
+  s2.textContent="✧";
+
+  const s3=document.createElement("span");
+  s3.className="sparkle three";
+  s3.textContent="✦";
+
+  art.append(book,s1,s2,s3);
+
+  const heading=document.createElement("h2");
+  heading.textContent=message;
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=description;
+
+  empty.append(art,heading,paragraph);
+
+  if(currentFilter==="all" && !$("search").value) {
+    const add=document.createElement("button");
+    add.className="primary";
+    add.textContent="+ Create your first note";
+    add.onclick=()=>openEditor();
+    empty.append(add);
+  }
+
+  $("notes").append(empty);
+}
+
+function createNoteCard(n,index) {
+  const card=document.createElement("article");
+  card.className="note";
+  card.style.animationDelay=Math.min(index*55,330)+"ms";
+
+  if(!document.body.classList.contains("dark")) {
+    card.style.background=n.color||"#dbe8d8";
+  }
+
+  const top=document.createElement("div");
+  top.className="note-top";
+
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent=n.category;
+
+  const icons=document.createElement("span");
+  icons.textContent=(n.pinned?"📌 ":"")+(n.favourite?"⭐ ":"")+(n.private?"🔒":"");
+
+  top.append(tag,icons);
+
+  const title=document.createElement("h3");
+  title.textContent=n.title;
+
+  const content=document.createElement("p");
+  content.textContent=n.content;
+
+  const date=document.createElement("small");
+  date.textContent="Updated: "+new Date(n.updated).toLocaleString();
+
+  card.append(top,title,content);
+
+  if(n.reminder) {
+    const reminder=document.createElement("div");
+    reminder.className="reminder-text";
+    reminder.textContent="🔔 "+new Date(n.reminder).toLocaleString();
+    card.append(reminder);
+  }
+
+  card.append(date);
+
+  const actions=document.createElement("div");
+  actions.className="note-actions";
+
+  function actionButton(label,callback) {
+    const button=document.createElement("button");
+    button.textContent=label;
+    button.onclick=callback;
+    actions.append(button);
+  }
+
+  if(currentFilter==="trash") {
+    actionButton("↩ Restore",()=>restoreNote(n.id));
+    actionButton("Delete forever",()=>permanentlyDelete(n.id));
+  } else {
+    actionButton("✏️ Edit",()=>openEditor(n.id));
+    actionButton(n.pinned?"Unpin":"📌 Pin",()=>togglePin(n.id));
+    actionButton(n.favourite?"★ Unfavourite":"☆ Favourite",()=>toggleFavourite(n.id));
+    actionButton("🗑 Delete",()=>deleteNote(n.id));
+  }
+
+  card.append(actions);
+  return card;
+}
+
+function renderNotes() {
+  const query=$("search").value.toLowerCase().trim();
+  const container=$("notes");
+  container.innerHTML="";
+
+  const headings={
+    all:"Your Notes",
+    favourite:"Favourite Notes",
+    pinned:"Pinned Notes",
+    private:"Private Notes",
+    trash:"Recently Deleted",
+    Personal:"Personal Notes",
+    Study:"Study Notes",
+    Work:"Work Notes",
+    Ideas:"Your Ideas"
+  };
+
+  $("listHeading").textContent=headings[currentFilter]||"Your Notes";
+
+  let list=currentFilter==="trash"?[...trash]:[...notes];
+
+  if(currentFilter==="favourite") list=list.filter(n=>n.favourite&&!n.private);
+  else if(currentFilter==="pinned") list=list.filter(n=>n.pinned&&!n.private);
+  else if(currentFilter==="private") {
+    list=privateUnlocked?list.filter(n=>n.private):[];
+  }
+  else if(currentFilter==="trash") {}
+  else if(currentFilter!=="all") list=list.filter(n=>n.category===currentFilter&&!n.private);
+  else list=list.filter(n=>!n.private);
+
+  list=list.filter(n=>(n.title+" "+n.content+" "+n.category).toLowerCase().includes(query));
+  list=sortNotes(list);
+
+  if(!list.length) {
+    let message="Your notebook is waiting!";
+    let description="Start writing something wonderful. Your first idea belongs here.";
+
+    if(query) {
+      message="No matching notes found";
+      description="Try another search or a different keyword.";
+    } else if(currentFilter==="trash") {
+      message="Your trash is empty";
+      description="Deleted notes will appear here so you can restore them.";
+    } else if(currentFilter==="private") {
+      message="Your private space is empty";
+      description="Create a note and mark it as private to see it here.";
+    } else if(currentFilter==="favourite") {
+      message="No favourites yet";
+      description="Mark a note as a favourite to keep it close.";
+    } else if(currentFilter==="pinned") {
+      message="Nothing pinned yet";
+      description="Pin important notes to find them quickly.";
+    } else {
+      message="Nothing here just yet";
+      description="Create a note and let your ideas flow!";
+    }
+
+    makeEmptyState(message,description);
+    return;
+  }
+
+  list.forEach((n,index)=>container.append(createNoteCard(n,index)));
+}
+
+$("search").addEventListener("input",renderNotes);
+$("sortBy").addEventListener("change",renderNotes);
+
+/* PIN AND PRIVATE NOTES */
+
+function openPinSettings() {
+  $("pinHeading").textContent=savedPIN?"Change Privacy PIN":"Set Privacy PIN";
+  $("pinInput").value="";
+  $("pinConfirm").value="";
+  $("pinDialog").showModal();
+}
+
+function savePIN() {
+  const pin=$("pinInput").value;
+  const confirmPin=$("pinConfirm").value;
+
+  if(!/^\d{4,8}$/.test(pin)) {
+    alert("PIN must contain 4 to 8 digits.");
+    return;
+  }
+
+  if(pin!==confirmPin) {
+    alert("PINs do not match.");
+    return;
+  }
+
+  if(savedPIN&&!privateUnlocked) {
+    alert("Unlock your private notes before changing your PIN.");
+    return;
+  }
+
+  savedPIN=pin;
+  localStorage.setItem("scribblyPIN",savedPIN);
+  $("pinDialog").close();
+  notify("🔒 Privacy PIN saved!");
+}
+
+function unlockPrivate() {
+  if(!savedPIN) {
+    alert("First set your Privacy PIN using the button at the top.");
+    return;
+  }
+
+  $("unlockInput").value="";
+  $("unlockDialog").showModal();
+}
+
+function checkPIN() {
+  if($("unlockInput").value!==savedPIN) {
+    alert("Incorrect PIN. Please try again.");
+    return;
+  }
+
+  privateUnlocked=true;
+  $("unlockDialog").close();
+  renderNotes();
+  notify("Private notes unlocked!");
+}
+
+/* FAVOURITE AND PIN */
+
+function toggleFavourite(id) {
+  const note=notes.find(n=>n.id===id);
+  if(!note) return;
+  note.favourite=!note.favourite;
+  store();
+  renderNotes();
+  notify(note.favourite?"Added to favourites ⭐":"Removed from favourites");
+}
+
+function togglePin(id) {
+  const note=notes.find(n=>n.id===id);
+  if(!note) return;
+  note.pinned=!note.pinned;
+  store();
+  renderNotes();
+  notify(note.pinned?"Note pinned 📌":"Note unpinned");
+}
+
+/* DELETE, UNDO AND RESTORE */
+
+function deleteNote(id) {
+  const note=notes.find(n=>n.id===id);
+  if(!note) return;
+
+  if(!confirm("Move this note to Recently Deleted?")) return;
+
+  trash.unshift({...note,deletedAt:Date.now()});
+  notes=notes.filter(n=>n.id!==id);
+
+  store();
+  renderNotes();
+  notify("Note moved to trash. Use Undo to restore it.");
+}
+
+function undoDelete() {
+  if(!trash.length) {
+    notify("There are no deleted notes to restore.");
+    return;
+  }
+
+  const note=trash.shift();
+  delete note.deletedAt;
+  notes.unshift(note);
+
+  store();
+  renderNotes();
+  notify("↩ Your note has been restored!");
+}
+
+function restoreNote(id) {
+  const note=trash.find(n=>n.id===id);
+  if(!note) return;
+
+  trash=trash.filter(n=>n.id!==id);
+  delete note.deletedAt;
+  notes.unshift(note);
+
+  store();
+  renderNotes();
+  notify("Note restored!");
+}
+
+function permanentlyDelete(id) {
+  if(!confirm("Permanently delete this note? This cannot be undone.")) return;
+
+  trash=trash.filter(n=>n.id!==id);
+  store();
+  renderNotes();
+  notify("Note permanently deleted.");
+}
+
+/* PDF */
+
+function exportPDF() {
+  if(currentFilter==="private"&&!privateUnlocked) {
+    alert("Unlock private notes first.");
+    return;
+  }
+
+  if(currentFilter==="trash") {
+    alert("Select a notes category before exporting.");
+    return;
+  }
+
+  if(currentFilter==="private"&&!confirm("Print your private notes?")) return;
+
+  window.print();
+}
+
+/* REMINDERS */
+
+function checkReminders() {
+  if(!("Notification" in window)||Notification.permission!=="granted") return;
+
+  let changed=false;
+
+  notes.forEach(note=>{
+    if(note.reminder&&!note.reminderNotified&&new Date(note.reminder).getTime()<=Date.now()) {
+      try {
+        new Notification("Scribbly Notes Reminder",{
+          body:note.title
+        });
+        note.reminderNotified=true;
+        changed=true;
+      } catch(error) {}
+    }
+  });
+
+  if(changed) store();
+}
+
+function startReminderChecks() {
+  checkReminders();
+  if(reminderTimer) clearInterval(reminderTimer);
+  reminderTimer=setInterval(checkReminders,15000);
+}
+
+/* KEYBOARD SHORTCUTS */
+
+function showShortcuts() {
+  $("shortcutDialog").showModal();
+}
+
+document.addEventListener("keydown",event=>{
+  const key=event.key.toLowerCase();
+  const ctrl=event.ctrlKey||event.metaKey;
+
+  if(ctrl&&key==="n") {
+    event.preventDefault();
+    if(!$("editor").open) openEditor();
+  }
+
+  if(ctrl&&key==="k") {
+    event.preventDefault();
+    $("search").focus();
+  }
+
+  if(ctrl&&key==="s") {
+    if($("editor").open) {
+      event.preventDefault();
+      saveNote();
+    }
+  }
+
+  if(ctrl&&key==="p") {
+    event.preventDefault();
+    exportPDF();
+  }
+
+  if(ctrl&&key==="/") {
+    event.preventDefault();
+    showShortcuts();
+  }
+});
+
+/* INITIAL LOAD */
+
+updateDashboard();
+renderNotes();
+startReminderChecks();
+
+</script>
+</body>
+</html>
